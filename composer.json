@@ -1,20 +1,14 @@
 {
     "name": "supabase/storage-php",
+    "description": "Supabase Storage client for PHP",
     "type": "library",
-    "description": "Supabase Storage for PHP",
-    "keywords": ["supabase","storage", "storage-php"],
+    "license": "MIT",
+    "keywords": [
+        "supabase",
+        "storage",
+        "storage-php"
+    ],
     "homepage": "https://github.com/supabase-community/storage-php",
-    "autoload": {
-        "psr-0": { "": "src/" },
-        "psr-4": {
-            "Supabase\\Storage\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Supabase\\Storage\\Test\\": "tests/"
-        }
-    },
     "authors": [
         {
             "name": "jordan",
@@ -33,16 +27,39 @@
             "email": "luis@zerocopylabs.com"
         }
     ],
-    "require-dev": {
-        "phpunit/phpunit": "9.6",
-        "squizlabs/php_codesniffer": "3.*",
-        "allure-framework/allure-phpunit": "1.5",
-        "mockery/mockery": "^1.5"
-    },
     "require": {
-        "guzzlehttp/guzzle": "7.5",
-        "vlucas/phpdotenv": "5.5",
-        "bayfrontmedia/php-mime-types": "^2.0",
-        "league/uri": "^6.0"
+        "php": "^8.3",
+        "php-http/discovery": "^1.20",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.0 || ^2.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.21",
+        "nyholm/psr7": "^1.8",
+        "php-http/mock-client": "^1.6",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Supabase\\Storage\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Supabase\\Storage\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "format": "pint src tests/Unit"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
     }
 }
